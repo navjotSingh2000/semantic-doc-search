@@ -1,6 +1,6 @@
 package net.navjotsingh.semanticsearch.controller;
 
-import net.navjotsingh.semanticsearch.exceptions.DocumentNotFoundException;
+import net.navjotsingh.semanticsearch.exceptions.DocumentException;
 import net.navjotsingh.semanticsearch.model.ResponseDocument;
 import net.navjotsingh.semanticsearch.service.document.DocumentService;
 import org.springframework.http.HttpStatus;
@@ -21,16 +21,9 @@ public class DocumentController {
 
     @PostMapping()
     public ResponseEntity<ResponseDocument> uploadDocuments( @RequestParam("file")MultipartFile file) {
-        if(file.isEmpty()) {
-            throw new DocumentNotFoundException("File not attached");
-        }
-
-        boolean success = documentService.uploadDocument(file);
-
-        return new ResponseEntity<>(
-                new ResponseDocument(201, "Document Uploaded"),
-                HttpStatus.CREATED);
+        if(file.isEmpty()) throw new DocumentException("File not attached");
+        documentService.uploadDocument(file);
+        ResponseDocument response = new ResponseDocument(201, "Document Uploaded");
+        return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
-
-
 }

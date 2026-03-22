@@ -1,6 +1,6 @@
 package net.navjotsingh.semanticsearch.config;
 
-import net.navjotsingh.semanticsearch.exceptions.DocumentNotFoundException;
+import net.navjotsingh.semanticsearch.exceptions.DocumentException;
 import net.navjotsingh.semanticsearch.model.GlobalErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,9 +13,9 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(DocumentNotFoundException.class)
+    @ExceptionHandler(DocumentException.class)
     public ResponseEntity<GlobalErrorResponse> handleDocumentNotFoundException(
-            DocumentNotFoundException ex, WebRequest request
+            DocumentException ex, WebRequest request
     ) {
         GlobalErrorResponse errorResponse = new GlobalErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
